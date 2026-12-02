@@ -1,0 +1,14 @@
+{
+  "name": "cntn-k26",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "local": "node scripts/local.mjs",
+    "start": "node src/server.mjs",
+    "tai-khoan": "node scripts/tai-khoan.mjs"
+  }
+}
