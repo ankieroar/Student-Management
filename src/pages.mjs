@@ -95,12 +95,12 @@ async function classes(db, { session, query }) {
     return view('Lớp và sinh viên', html`
         <section class="panel">
             <h2>Lớp sinh hoạt</h2>
-            ${table(['Mã lớp', 'Tên lớp', 'Trường', 'Khóa'], classList.map(row => [row.id, row.name, row.school, row.cohort]))}
+            ${table(['Mã lớp', 'Tên lớp', 'Khoa', 'Khóa tuyển sinh'], classList.map(row => [row.id, row.name, row.faculty, row.cohort]))}
             <details><summary>Thêm lớp</summary>
                 ${form(session, '/lop/them', html`<label>Mã lớp <input name="ma_lop" maxlength="20" required></label>
                     <label>Tên lớp <input name="ten_lop" maxlength="150" required></label>
-                    <label>Trường <input name="truong" maxlength="150" required></label>
-                    <label>Khóa <input name="khoa" type="number" min="1900" max="9999" required value="2026"></label>
+                    <label>Khoa <input name="khoa" maxlength="150" required></label>
+                    <label>Khóa tuyển sinh <input name="khoa_tuyen_sinh" type="number" min="1900" max="9999" required value="2026"></label>
                     ${button('Thêm lớp')}`)}
             </details>
         </section>

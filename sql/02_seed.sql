@@ -2,9 +2,9 @@
 
 START TRANSACTION;
 
-INSERT INTO lop (ma_lop, ten_lop, truong, khoa_tuyen_sinh)
+INSERT INTO lop (ma_lop, ten_lop, khoa, khoa_tuyen_sinh)
 VALUES ('26CTT1TN', 'Cử nhân tài năng Công nghệ thông tin khóa 2026',
-        'Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM', 2026)
+        'Khoa Công nghệ thông tin', 2026)
 ON DUPLICATE KEY UPDATE ma_lop = lop.ma_lop;
 
 SET @id_lop_mau = (SELECT id_lop FROM lop WHERE ma_lop = '26CTT1TN');

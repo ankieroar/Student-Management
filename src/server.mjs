@@ -179,11 +179,11 @@ function backLink(request, origin, current) {
 export async function startServer(settings) {
     const db = database(settings.mysql);
     try {
-        await db.read(connection => connection.select({ ok: '1' },
-            'FROM lop JOIN sinh_vien USING (id_lop) JOIN chuong_trinh USING (id_lop) JOIN dang_ky USING (id_sv) LIMIT 0'));
+        await db.read(connection => connection.select({ faculty: 'l.khoa' },
+            'FROM lop l JOIN sinh_vien USING (id_lop) JOIN chuong_trinh USING (id_lop) JOIN dang_ky USING (id_sv) LIMIT 0'));
     } catch (error) {
         if (error.mysqlCode === 1054) {
-            throw new Error('CSDL đang dùng khóa cũ. Xem mục cập nhật khóa chính trong README.md.', { cause: error });
+            throw new Error('CSDL cần được cập nhật. Xem mục Cập nhật CSDL có sẵn trong README.md.', { cause: error });
         }
         throw error;
     }

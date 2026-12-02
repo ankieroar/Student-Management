@@ -18,7 +18,7 @@ Chạy lệnh `cd 26cntn` từ thư mục `mysql_learning`. Giữ cửa sổ ch�
 
 Lần đầu, lệnh `local` khởi tạo MySQL riêng ở cổng `33306`, tạo 8 bảng và nạp dữ liệu mẫu. Dữ liệu lưu trong `26cntn/.local/mysql` và được dùng lại sau khi khởi động lại. Nhấn `Ctrl+C` để dừng MySQL và ứng dụng. Có thể đổi `APP_PORT` hoặc `MYSQL_PORT` trong `.local/app.env` khi ứng dụng đã dừng.
 
-Khi mở CSDL cũ bằng `npm.cmd run local`, ứng dụng tự chuyển khóa chính sang `id_lop` và `id_sv` trước khi mở trang web. Danh sách, đăng ký và điểm được giữ lại. Mã lớp và MSSV tiếp tục dùng trên giao diện.
+Khi mở CSDL cũ bằng `npm.cmd run local`, ứng dụng tự cập nhật khóa chính và đổi cột `truong` thành `khoa` trước khi mở trang web. Các lớp CNTN K25 và K26 được điền **Khoa Công nghệ thông tin**. Lớp cũ thiếu thông tin để xác định khoa sẽ hiện **Chưa xác định**. Danh sách, đăng ký và điểm được giữ lại.
 
 ### Lấy mật khẩu để đăng nhập
 
@@ -43,7 +43,7 @@ mysql --host=127.0.0.1 --port=33306 --user=cntn_app --password --default-charact
 
 | Dữ liệu | Nội dung |
 | --- | --- |
-| Lớp và sinh viên | Lớp `26CTT1TN`, 50 sinh viên có tên Sinh viên 1 đến Sinh viên 50 và MSSV `26000001` đến `26000050`. Email dùng miền mẫu `example.test`. |
+| Lớp và sinh viên | Lớp `26CTT1TN` thuộc Khoa Công nghệ thông tin, khóa tuyển sinh 2026. Có 50 sinh viên với MSSV `26000001` đến `26000050`, email dùng miền mẫu `example.test`. |
 | Kỳ 1 năm học 2026–2027 | Vi tích phân 1, Toán rời rạc, Cơ sở lập trình và Nhập môn Công nghệ thông tin. Mỗi môn 4 tín chỉ. Có 200 đăng ký đang học theo kế hoạch. |
 | Kỳ 2 năm học 2026–2027 | Vi tích phân 2, Đại số tuyến tính, Cấu trúc dữ liệu và giải thuật, Lý/Hóa/Sinh đại cương, Kỹ năng mềm (CNTN) và Pháp luật đại cương. Đây là kế hoạch, giáo vụ có thể bấm ghi danh khi cần. |
 | Điểm | Có điểm LT mẫu của Vi tích phân 1 và Toán rời rạc kỳ 1. Điểm TH và tổng kết để trống. |
@@ -54,7 +54,7 @@ Lệnh `npm.cmd run local` nạp điểm mẫu một lần. Điểm chỉ đư�
 
 ## Các màn hình và thao tác
 
-- **Lớp và sinh viên** thêm lớp hoặc sinh viên. Chọn **Sửa** cạnh MSSV để sửa thông tin hoặc đổi **Lớp sinh hoạt**. Nếu lớp đích chưa có, dùng **Thêm lớp** trước. Chuyển lớp giữ các đăng ký và điểm đã có. Với sinh viên chưa có đăng ký, mở **Xóa sinh viên** rồi bấm **Xác nhận xóa**.
+- **Lớp và sinh viên** thêm lớp với tên khoa và khóa tuyển sinh, hoặc thêm sinh viên. Chọn **Sửa** cạnh MSSV để sửa thông tin hoặc đổi **Lớp sinh hoạt**. Nếu lớp đích chưa có, dùng **Thêm lớp** trước. Chuyển lớp giữ các đăng ký và điểm đã có. Với sinh viên chưa có đăng ký, mở **Xóa sinh viên** rồi bấm **Xác nhận xóa**.
 - **Môn học** thêm môn, sửa tên, tín chỉ và thành phần LT/TH.
 - **Chương trình** xem hoặc thêm môn phải học theo kỳ, hủy môn trong kế hoạch và ghi danh cả lớp. Bấm **Ghi danh theo kế hoạch** ở kỳ 2 để tạo các đăng ký của kỳ đó.
 - **Đăng ký** cho sinh viên gửi yêu cầu học hoặc rút môn. Giáo vụ xác nhận môn có mở, duyệt hoặc từ chối. Trang chủ giáo vụ có đường dẫn đến các yêu cầu đang chờ.
@@ -96,12 +96,13 @@ Khi dùng `.env`, thêm `--manual` để lấy mật khẩu theo cấu hình đ�
 npm.cmd run tai-khoan -- 26000001 --manual
 ```
 
-### Cập nhật khóa chính cho CSDL có sẵn
+### Cập nhật CSDL có sẵn
 
-Dừng backend nếu đang chạy. Với MySQL tự quản lý đã có dữ liệu `cntn_k26`, chạy lệnh sau trong MySQL bằng tài khoản quản trị, rồi mở lại ứng dụng bằng `npm.cmd start`.
+Dừng backend nếu đang chạy. Với MySQL tự quản lý đã có dữ liệu `cntn_k26`, chạy hai lệnh sau trong MySQL bằng tài khoản quản trị, rồi mở lại ứng dụng bằng `npm.cmd start`.
 
 ```sql
 source sql/04_doi_khoa_chinh.sql
+source sql/05_doi_truong_thanh_khoa.sql
 ```
 
 ## Chạy qua Cloudflare Tunnel

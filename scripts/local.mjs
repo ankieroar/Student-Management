@@ -142,6 +142,13 @@ async function prepareSchema(root) {
         console.log('Đang chuyển khóa chính sang id_lop và id_sv...');
         await apply('04_doi_khoa_chinh.sql');
     }
+    const hasSchoolColumn = await runMysqlBatch(root, `SELECT COUNT(*)
+        FROM information_schema.columns
+        WHERE table_schema = 'cntn_k26' AND table_name = 'lop' AND column_name = 'truong';`);
+    if (hasSchoolColumn === '1') {
+        console.log('Đang chuyển thông tin lớp từ trường sang khoa...');
+        await apply('05_doi_truong_thanh_khoa.sql');
+    }
     if (needsSeed) {
         await apply('02_seed.sql');
         await writeFile(seeded, 'cntn_k26\n');

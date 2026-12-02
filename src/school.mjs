@@ -70,7 +70,7 @@ function score(value, label, optional = false) {
 }
 
 export function getClasses(db) {
-    return db.select({ id: 'ma_lop', name: 'ten_lop', school: 'truong', cohort: 'khoa_tuyen_sinh' },
+    return db.select({ id: 'ma_lop', name: 'ten_lop', faculty: 'khoa', cohort: 'khoa_tuyen_sinh' },
         'FROM lop ORDER BY ma_lop');
 }
 
@@ -81,9 +81,10 @@ async function getClassKey(db, classCode) {
 }
 
 export function createClass(db, input) {
-    return db.execute('INSERT INTO lop (ma_lop, ten_lop, truong, khoa_tuyen_sinh) VALUES (?, ?, ?, ?)', [
+    return db.execute('INSERT INTO lop (ma_lop, ten_lop, khoa, khoa_tuyen_sinh) VALUES (?, ?, ?, ?)', [
         code(input.get('ma_lop'), 'Mã lớp'), name(input.get('ten_lop'), 150, 'Tên lớp'),
-        name(input.get('truong'), 150, 'Tên trường'), integer(input.get('khoa'), 1900, 9999, 'Khóa tuyển sinh')
+        name(input.get('khoa'), 150, 'Tên khoa'),
+        integer(input.get('khoa_tuyen_sinh'), 1900, 9999, 'Khóa tuyển sinh')
     ]);
 }
 

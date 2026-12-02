@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS lop (
     id_lop INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     ma_lop VARCHAR(20) NOT NULL,
     ten_lop VARCHAR(150) NOT NULL,
-    truong VARCHAR(150) NOT NULL,
+    khoa VARCHAR(150) NOT NULL,
     khoa_tuyen_sinh SMALLINT UNSIGNED NOT NULL,
     UNIQUE KEY uq_lop_ma_lop (ma_lop)
 ) ENGINE = InnoDB;
